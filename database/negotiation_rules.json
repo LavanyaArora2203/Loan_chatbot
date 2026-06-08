@@ -1,0 +1,15 @@
+{
+  "manager_level_approvals": {
+    "branch_manager": {
+      "interest_discount_limit": "0.25%"
+    },
+    "regional_manager": {
+      "interest_discount_limit": "0.50%"
+    }
+  },
+  "retention_offers": [
+    "EMI restructuring",
+    "Tenure extension",
+    "Processing fee reduction"
+  ]
+}

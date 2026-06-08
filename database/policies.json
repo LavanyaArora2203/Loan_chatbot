@@ -1,0 +1,16 @@
+{
+  "eligibility_rules": {
+    "minimum_age": 21,
+    "maximum_age": 58,
+    "minimum_salary": 25000,
+    "minimum_cibil": 700
+  },
+  "negotiation_policy": {
+    "max_interest_discount": "0.5%",
+    "processing_fee_waiver": "Allowed for premium customers"
+  },
+  "risk_policy": {
+    "high_risk_cibil_threshold": 650,
+    "foir_limit": "55%"
+  }
+}

@@ -1,0 +1,29 @@
+[
+  {
+    "product_name": "Salaried Personal Loan",
+    "min_amount": 50000,
+    "max_amount": 2500000,
+    "interest_rate": "10.5% - 18.5%",
+    "tenure_months": "12-72",
+    "processing_fee": "2%",
+    "target_segment": "Salaried Employees"
+  },
+  {
+    "product_name": "Instant Personal Loan",
+    "min_amount": 25000,
+    "max_amount": 500000,
+    "interest_rate": "14% - 24%",
+    "tenure_months": "6-36",
+    "processing_fee": "3%",
+    "target_segment": "Quick Approval Customers"
+  },
+  {
+    "product_name": "Self-Employed Loan",
+    "min_amount": 100000,
+    "max_amount": 3000000,
+    "interest_rate": "11% - 20%",
+    "tenure_months": "12-60",
+    "processing_fee": "2.5%",
+    "target_segment": "Business Owners & Freelancers"
+  }
+]
