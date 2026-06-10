@@ -165,44 +165,5 @@ with st.sidebar:
     st.header("📌 About")
 
     st.markdown("""
-This is a Simple RAG-based
-Personal Loan Sales Assistant.
-
-### Features
-- Retrieval-Augmented Generation
-- Loan policy retrieval
-- Negotiation rule retrieval
-- Customer profile retrieval
-- Ollama local LLM support
-
-### Tech Stack
-- Streamlit
-- Ollama
-- Python
-- JSON/CSV Database
-""")
-
-    st.header("📂 Loaded Data")
-
-    st.markdown("""
-- loan_products.json
-- policies.json
-- negotiation_rules.json
-- customer_profiles.csv
-""")
-
-    st.header("⚙️ Current Architecture")
-
-    st.code("""
-User Query
-    ↓
-Retriever
-    ↓
-Context Formatting
-    ↓
-Prompt Augmentation
-    ↓
-Ollama LLM
-    ↓
-Final Response
+This is a Personal Loan Sales Assistant.
 """)
