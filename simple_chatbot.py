@@ -21,19 +21,26 @@ Help users:
 If the user tries to interact with you a little bit then you too interact with them but if user asks a question some info which is missing then say you do not know.
 Always reply to user question.
 """
+import google.generativeai as genai
+import os
 
-from ollama import chat
-def get_response(SystemPrompt,UserPrompt):
-    response = chat(
-    model='llama3.2:3b',
-    messages=[
-        {'role': 'system', 'content': SystemPrompt},
-        {"role": "user", "content": UserPrompt}
-    ]
+genai.configure(
+    api_key=os.getenv("GEMINI_API_KEY")
 )
-    return response["message"]["content"]
 
+model = genai.GenerativeModel("gemini-1.5-flash")
 
+def get_response(SystemPrompt, UserPrompt):
+
+    prompt = f"""
+    System: {SystemPrompt}
+
+    User: {UserPrompt}
+    """
+
+    response = model.generate_content(prompt)
+
+    return response.text
 
 
 st.set_page_config(
