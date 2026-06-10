@@ -21,26 +21,44 @@ Help users:
 If the user tries to interact with you a little bit then you too interact with them but if user asks a question some info which is missing then say you do not know.
 Always reply to user question.
 """
-import google.generativeai as genai
+
 import os
+from dotenv import load_dotenv
 
-genai.configure(
-    api_key=os.getenv("GEMINI_API_KEY")
+load_dotenv(override=True)
+
+from groq import Groq
+
+
+
+# Load environment variables
+load_dotenv()
+
+# Create client
+client = Groq(
+    api_key=os.getenv("GROQ_API_KEY")
 )
-
-model = genai.GenerativeModel("gemini-1.5-flash")
 
 def get_response(SystemPrompt, UserPrompt):
 
-    prompt = f"""
-    System: {SystemPrompt}
+    response = client.chat.completions.create(
 
-    User: {UserPrompt}
-    """
+        model="llama-3.3-70b-versatile",
 
-    response = model.generate_content(prompt)
+        messages=[
+            {
+                "role": "system",
+                "content": SystemPrompt
+            },
+            {
+                "role": "user",
+                "content": UserPrompt
+            }
+        ]
+    )
 
-    return response.text
+    return response.choices[0].message.content
+
 
 
 st.set_page_config(
