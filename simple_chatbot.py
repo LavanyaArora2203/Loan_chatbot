@@ -23,27 +23,38 @@ Always reply to user question.
 """
 
 import os
-from dotenv import load_dotenv
 
-load_dotenv(override=True)
 
 from groq import Groq
 
 
 
 # Load environment variables
-load_dotenv()
+
 
 # Create client
-client = Groq(
-    api_key=os.getenv("GROQ_API_KEY")
-)
+# client = Groq(
+#     api_key=os.getenv("GROQ_API_KEY")
+# )
+import os
+from groq import Groq
+from dotenv import load_dotenv
+
+load_dotenv()
+
+
+def get_client():
+    api_key = os.getenv("GROQ_API_KEY")
+    if not api_key:
+        raise ValueError("GROQ_API_KEY not found. Check your .env file.")
+    return Groq(api_key=api_key)
 
 def get_response(SystemPrompt, UserPrompt):
+    client=get_client()
 
     response = client.chat.completions.create(
 
-        model="llama-3.3-70b-versatile",
+        model="llama-3.1-8b-instant",
 
         messages=[
             {
