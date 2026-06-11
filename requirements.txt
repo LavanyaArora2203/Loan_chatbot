@@ -1,0 +1,15 @@
+ollama
+streamlit
+python-dotenv
+
+
+
+# fastapi==0.115.12
+#     # via gradio
+# openai
+# openai-agents
+
+
+
+# python-dotenv
+groq
